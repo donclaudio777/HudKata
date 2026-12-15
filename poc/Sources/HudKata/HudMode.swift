@@ -853,7 +853,7 @@ final class PrefixTaps {
     }
 
     /// A modifier pressed and let go, as a person would, for the round: Cmd, Ctrl or Option.
-    static func tap(_ modifier: String = "Cmd") {
+    nonisolated static func tap(_ modifier: String = "Cmd") {
         let code: Int
         let flag: CGEventFlags
         switch modifier {

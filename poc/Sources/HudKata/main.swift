@@ -29,6 +29,10 @@ if args.count == 3 && args[1] == "--key-panel" {
         NSApp.run()
     }
 }
+// HudKata --secure-input KIND SECONDS: for round 12, a process that turns Secure Input on.
+if args.count == 4 && args[1] == "--secure-input" {
+    MainActor.assumeIsolated { SecureInput.hold(args[2], seconds: Double(args[3]) ?? 60) }
+}
 let results = URL(fileURLWithPath: args.count > 1 ? args[1] : "results", isDirectory: true)
 let round = args.count > 2 ? args[2] : "11"
 /// The HUD for a person: `HudKata hud` in a terminal, or HudKata.app opened (no arguments in a bundle).
@@ -119,6 +123,13 @@ func runMain() async {
     var perApp: [String: Any] = [:]
     if round == "11" {
         report["hudMode"] = await Round11.run(display: display, results: results)
+        save()
+        Apps.endLaunched()
+        log("done")
+        exit(0)
+    }
+    if round == "12" {
+        report["secureInput"] = await Round12.run(display: display, results: results)
         save()
         Apps.endLaunched()
         log("done")

@@ -39,7 +39,7 @@ jobs:
           screencapture -x results/desktop-start.png || echo "no screenshot"
           screencapture -v -V 120 -x results/run.mov > results/recording.log 2>&1 &
           recorder=$!
-          poc/.build/release/HudKata results 2>&1 | tee results/log.txt
+          poc/.build/release/HudKata results 12 2>&1 | tee results/log.txt
           echo "HudKata exited with ${PIPESTATUS[0]}" | tee -a results/log.txt
           screencapture -x results/desktop-end.png || echo "no screenshot"
           sleep 2
